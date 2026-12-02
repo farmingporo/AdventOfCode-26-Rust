@@ -1,0 +1,13 @@
+# Compiled build artifacts (created by Cargo)
+target/
+
+# Windows & macOS system files
+Thumbs.db
+.DS_Store
+
+# IDE / Editor folders (optional, if you don't want to share personal settings)
+.vscode/
+.idea/
+
+# Environment variables & secrets (if used)
+.env
