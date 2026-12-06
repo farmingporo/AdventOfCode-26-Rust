@@ -66,21 +66,21 @@ fn main() -> std::io::Result<()> {
 
   let mut number_set_huge: HashSet<i64> = HashSet::new();
 
-  let mut queue: VecDeque<(String, i64)> = VecDeque::new();
+  let mut queue: VecDeque<(&str, i64)> = VecDeque::new();
 
   for element in &arr {
-    queue.push_front((element.to_string(), 0));
+    queue.push_front((element.as_str(), 0));
 
     while !queue.is_empty() {
       let (word, mut number) = queue.pop_front().unwrap();
-      let temp = parse_word(word.as_str(), number);
+      let temp = parse_word(word, number);
 
       if temp < 10000 {
         number = temp;
         
         if number_set_huge.insert(number) {
           for v in &arr {
-            queue.push_front((v.to_string(), number));
+            queue.push_front((v.as_str(), number));
           }
         }
       }
@@ -100,10 +100,10 @@ fn main() -> std::io::Result<()> {
 
 fn parse_word(s: &str, prev_number: i64) -> i64 {
   if s.contains("*") {
-    times(s.to_string(), prev_number)
+    times(s, prev_number)
   }
   else if s.contains("/") {
-    division(s.to_string(), prev_number)
+    division(s, prev_number)
   }
   else if s.contains("oct") {
     octal(prev_number)
@@ -112,37 +112,37 @@ fn parse_word(s: &str, prev_number: i64) -> i64 {
     backspace(prev_number)
   }
   else if s.contains("->") {
-    reassign(s.to_string(), prev_number)
+    reassign(s, prev_number)
   }
   else {
-    push(s.to_string(), prev_number)
+    push(s, prev_number)
   }
 }
 
-fn times(s: String, prev_number: i64) -> i64 {
+fn times(s: &str, prev_number: i64) -> i64 {
   let words: Vec<&str> = s.split_inclusive("*").collect();
   let multiplicator = words[1].parse::<i64>().unwrap();
   prev_number*multiplicator
 }
 
-fn push(s: String, prev_number: i64) -> i64 {
+fn push(s: &str, prev_number: i64) -> i64 {
   if prev_number == 0 {
     s.parse::<i64>().unwrap()
   }
   else {
     let mut s_new = prev_number.to_string();
-    s_new.push_str(s.as_str());
+    s_new.push_str(s);
     s_new.parse::<i64>().unwrap()
   }
 }
 
-fn division(s: String, prev_number: i64) -> i64 {
+fn division(s: &str, prev_number: i64) -> i64 {
   let words: Vec<&str> = s.split_inclusive("/").collect();
   let divisor = words[1].parse::<i64>().unwrap();
   prev_number/divisor
 }
 
-fn reassign(s: String, prev_number: i64) -> i64 {
+fn reassign(s: &str, prev_number: i64) -> i64 {
   let words: Vec<&str> = s.split("->").collect();
   let s_new = prev_number.to_string().replace(words[0], words[1]);
   s_new.parse::<i64>().unwrap()
