@@ -15,13 +15,13 @@ fn main() -> std::io::Result<()> {
     s.push_str(chars);
   }
 
-  println!("{}", sum);
+  println!("Part 1: {}", sum);
 
   // PART 2
 
   sum = barcode_reader(&s);
   
-  println!("{}", sum);
+  println!("Part 2: {}", sum);
 
   Ok(())
 }

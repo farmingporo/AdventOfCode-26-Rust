@@ -1,15 +1,13 @@
-use std::{collections::HashMap, fs::File, io::{BufRead, BufReader, ErrorKind::NetworkDown}};
+use std::{fs::File, io::{BufRead, BufReader}};
 
 fn main() -> std::io::Result<()> {
   let file = File::open("src/input.txt")?;
   let reader = BufReader::new(file);
   let mut matrix: Vec<Vec<char>> = Vec::new();
-  let mut k = 0;
 
   for line in reader.lines() {
     let line = line?;
     matrix.push(line.trim().chars().collect());
-    k += 1;
   }
 
   let n = matrix.len();
@@ -31,7 +29,7 @@ fn main() -> std::io::Result<()> {
     }
   }
 
-  println!("{}", sum);
+  println!("Part 1: {}", sum);
 
   // PART 2
 
@@ -51,7 +49,7 @@ fn main() -> std::io::Result<()> {
     }
   }
 
-  println!("{}", sum);
+  println!("Part 2: {}", sum);
 
   Ok(())
 }
