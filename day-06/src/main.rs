@@ -80,7 +80,7 @@ fn main() -> std::io::Result<()> {
   let length = (n as f64).sqrt() as i64;
 
   for i in 0..length {
-    for j in 0..length {
+    for _ in 0..length {
       let inner_vec =  matrix_grid.get_mut(i as usize);
       match inner_vec {
         None => {
@@ -164,19 +164,9 @@ fn find_coordinate(
   (id_3, coord_3): (i64, (i64, i64)), 
   searched_id: i64
 ) -> (i64, i64) {
-  let options = ["rotate", "rotate", "rotate", "flip"];
-
-  for option_1 in options {
-    for option_2 in options {
-      for option_3 in options {
-        for option_4 in options {
-        }
-      }
-    }
-  }
   let mut matrix_coord_1 = (0, 0);
   let mut matrix_coord_2 = (0, 0);
-  let mut matrix_coord_3 = (0, 0);
+  let mut _matrix_coord_3 = coord_3;
   let mut matrix_coord_searched = (0, 0);
   for i in 0..matrix.len() {
     for j in 0..matrix.len() {
@@ -187,7 +177,7 @@ fn find_coordinate(
         matrix_coord_2 = (i as i64, j as i64);
       }
       else if matrix[i][j] == id_3 {
-        matrix_coord_3 = (i as i64, j as i64);
+        // matrix_coord_3 = (i as i64, j as i64);
       }
       else if matrix[i][j] == searched_id {
         matrix_coord_searched = (i as i64, j as i64);
